@@ -40,3 +40,10 @@ UserInterfaceState.xcuserstate
 /android/app/google-services.json
 /src/environments/credentials.ts
 /http-client.private.env.json
+
+# Vue/Vite app (7.x)
+.env*
+*.p8
+*.p12
+*.keystore
+*.jks

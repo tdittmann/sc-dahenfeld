@@ -1,0 +1,124 @@
+/* =========================================================================
+   SC Dahenfeld — Design Tokens
+   ========================================================================= */
+
+/* ---- Self-hosted fonts (OFL, see assets/fonts/OFL-*.txt) ---------------- */
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Carlito';
+  src: url('../assets/fonts/carlito-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Carlito';
+  src: url('../assets/fonts/carlito-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Carlito';
+  src: url('../assets/fonts/carlito-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Colour ---------------------------------------------------------- */
+  --color-brand: #f30b03; /* official club red: accents only, never text */
+  --color-primary: #c0150f; /* "Kardinalrot" (decided 2026-12-08) */
+  --color-primary-strong: #9e1b16;
+  --color-primary-soft: #fdeceb;
+
+  --color-ink: #1d1d1f;
+  --color-ink-muted: #5c5c66;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f6f4f2;
+  --color-border: #e6e2de;
+  --color-dark: #17171a;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #b9b9c2;
+
+  --color-win: #1f7a3a;
+  --color-draw: #6b6b73;
+  --color-loss: var(--color-primary);
+  --color-focus: #1a5fd1;
+  --color-card-yellow: #f2c200; /* card bars/swatches only (decorative) */
+  --color-card-red: var(--color-primary);
+
+  /* ---- Typography ------------------------------------------------------ */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: Calibri, Carlito, 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+
+  --fs-display: clamp(2.5rem, 1.717rem + 3.478vw, 4.5rem);
+  --fs-h1: clamp(2rem, 1.609rem + 1.739vw, 3rem);
+  --fs-h2: clamp(1.625rem, 1.38rem + 1.087vw, 2.25rem);
+  --fs-h3: clamp(1.25rem, 1.152rem + 0.435vw, 1.5rem);
+  --fs-body: clamp(1.0625rem, 1.038rem + 0.109vw, 1.125rem);
+  --fs-small: 0.9375rem;
+  --fs-xs: 0.8125rem;
+  --fs-score: clamp(2.25rem, 1.957rem + 1.304vw, 3rem);
+  --lh-body: 1.55;
+  --lh-tight: 1.05;
+
+  /* ---- Spacing & layout ------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --container: min(100% - 2 * var(--gutter), 1200px);
+  --section-y: clamp(48px, 8vw, 96px);
+  --header-h: 60px;
+
+  /* ---- Shape ----------------------------------------------------------- */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-pill: 3px;
+  --shadow-sm: none; /* flat, print-like: structure comes from rules, not shadows */
+  --shadow-md: 0 2px 0 var(--color-ink);
+  --shadow-lg: 0 16px 40px rgb(23 23 26 / 0.14);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 600ms;
+}
+
+@media (min-width: 64em) {
+  :root {
+    --header-h: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+}

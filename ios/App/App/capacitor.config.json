@@ -7,6 +7,15 @@
 	"plugins": {
 		"Keyboard": {
 			"resizeOnFullScreen": false
+		},
+		"SplashScreen": {
+			"launchFadeOutDuration": 200
+		},
+		"SystemBars": {
+			"insetsHandling": "disable"
+		},
+		"EdgeToEdge": {
+			"backgroundColor": "#ffffff"
 		}
 	},
 	"packageClassList": [
@@ -14,7 +23,9 @@
 		"CAPBrowserPlugin",
 		"DevicePlugin",
 		"PushNotificationsPlugin",
+		"SharePlugin",
 		"SplashScreenPlugin",
-		"StatusBarPlugin"
+		"StatusBarPlugin",
+		"SecureStoragePlugin"
 	]
 }
