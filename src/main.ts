@@ -1,44 +1,49 @@
-import { enableProdMode, importProvidersFrom } from "@angular/core";
+import { IonicVue } from '@ionic/vue';
+import { createPinia } from 'pinia';
+import { createApp } from 'vue';
+import App from './App.vue';
+import { router } from './router';
 
+/* Ionic core CSS (no Bootstrap, no CDN) */
+import '@ionic/vue/css/core.css';
+import '@ionic/vue/css/normalize.css';
+import '@ionic/vue/css/structure.css';
+import '@ionic/vue/css/typography.css';
+import '@ionic/vue/css/display.css';
+import '@ionic/vue/css/palettes/dark.class.css';
 
-import { environment } from "./environments/environment";
-import { BrowserModule, bootstrapApplication } from "@angular/platform-browser";
-import { StatusBar } from "@awesome-cordova-plugins/status-bar/ngx";
-import { SplashScreen } from "@awesome-cordova-plugins/splash-screen/ngx";
-import { HttpService } from "./app/dataproviders/http.service";
-import { DevService } from "./app/dataproviders/dev.service";
-import { StorageService } from "./app/dataproviders/storage.service";
-import { VersionService } from "./app/dataproviders/version/version.service";
-import { ProfileService } from "./app/dataproviders/profile/profile.service";
-import { NavigationService } from "./app/dataproviders/navigation/navigation.service";
-import { ToastService } from "./app/dataproviders/toast.service";
-import { RouteReuseStrategy } from "@angular/router";
-import { IonicRouteStrategy, IonicModule } from "@ionic/angular";
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
-import { AuthorizationInterceptor } from "./app/dataproviders/authorization.interceptor";
-import { IonicStorageModule } from "@ionic/storage-angular";
-import { AppRoutingModule } from "./app/app-routing.module";
-import { AppComponent } from "./app/app.component";
+/* Design system */
+import './theme/tokens.css';
+import './theme/variables.css';
+import './theme/app.css';
 
-if (environment.production) {
-  enableProdMode();
+import { pruneCache } from './composables/cache';
+import { initPush } from './composables/usePush';
+import { initTheme } from './composables/useTheme';
+import { initVersionCheck } from './composables/useVersionCheck';
+import { hideSplash } from './native/splash';
+import { useAuthStore } from './stores/auth';
+import { useDeviceStore } from './stores/device';
+import { useNavigationStore } from './stores/navigation';
+
+async function start(): Promise<void> {
+  const pinia = createPinia();
+  const app = createApp(App).use(IonicVue, { swipeBackEnabled: true }).use(pinia).use(router);
+
+  await initTheme();
+  // Listeners before mounting: a push tap that started the app must not be lost.
+  await initPush(router).catch(() => undefined);
+
+  await router.isReady();
+  app.mount('#app');
+  await hideSplash();
+
+  // Background work after the first paint.
+  void useNavigationStore().init();
+  void useDeviceStore().register();
+  void useAuthStore().init();
+  void pruneCache();
+  void initVersionCheck();
 }
 
-bootstrapApplication(AppComponent, {
-    providers: [
-        importProvidersFrom(BrowserModule, IonicModule.forRoot(), IonicStorageModule.forRoot(), AppRoutingModule),
-        StatusBar,
-        SplashScreen,
-        HttpService,
-        DevService,
-        StorageService,
-        VersionService,
-        ProfileService,
-        NavigationService,
-        ToastService,
-        { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
-        { provide: HTTP_INTERCEPTORS, useClass: AuthorizationInterceptor, multi: true },
-        provideHttpClient(withInterceptorsFromDi()),
-    ]
-})
-  .catch(err => console.log(err));
+void start();

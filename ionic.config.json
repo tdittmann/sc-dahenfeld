@@ -1,8 +1,7 @@
 {
   "name": "sc-dahenfeld",
   "integrations": {
-    "capacitor": {},
-    "cordova": {}
+    "capacitor": {}
   },
-  "type": "angular"
+  "type": "vue-vite"
 }
